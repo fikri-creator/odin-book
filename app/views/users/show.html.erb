@@ -1,0 +1,23 @@
+<header class="profile-header">
+  <%= image_tag(gravatar_for(@user, size: 96), alt: @user.name, class: "avatar avatar-lg") %>
+  <div class="profile-info">
+    <h1><%= @user.name %></h1>
+    <p class="muted"><%= @user.email %></p>
+    <p>
+      <strong><%= @user.followers.count %></strong> followers ·
+      <strong><%= @user.followings.count %></strong> following
+    </p>
+    <%= follow_button_for(@user) %>
+  </div>
+</header>
+
+<section>
+  <h2>Posts (<%= @posts.count %>)</h2>
+  <% if @posts.any? %>
+    <div class="post-list">
+      <%= render partial: 'shared/post', collection: @posts, as: :post %>
+    </div>
+  <% else %>
+    <p class="empty-state">No posts yet.</p>
+  <% end %>
+</section>

@@ -1,0 +1,31 @@
+# Odin Book database configuration
+#
+# This file is set up for SQLite to allow local development without a
+# PostgreSQL server. The Odin Project requires PostgreSQL, so when you deploy
+# (e.g. to Heroku) the production block will use Postgres.
+#
+# To switch to PostgreSQL locally:
+#   1. Uncomment `gem 'pg'` in the Gemfile and run `bundle install`
+#   2. Change `adapter:` below to `postgresql` and add host/username/password
+#   3. Run `rails db:create db:migrate`
+#
+default: &default
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  <<: *default
+  database: db/development.sqlite3
+
+test:
+  <<: *default
+  database: db/test.sqlite3
+
+production:
+  # <<: *default
+  # database: db/production.sqlite3
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  url: <%= ENV['DATABASE_URL'] %>

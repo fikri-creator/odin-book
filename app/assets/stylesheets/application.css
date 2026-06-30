@@ -1,0 +1,89 @@
+/*
+ *= require_tree .
+ *= require_self
+ */
+
+/* --- Reset & base -------------------------------------------------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+  line-height: 1.5;
+}
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* --- Navbar -------------------------------------------------------- */
+.navbar { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 0.75rem 1rem; }
+.nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.brand { font-weight: 700; font-size: 1.25rem; color: #111827; }
+.nav-links { display: flex; gap: 0.75rem; align-items: center; }
+.nav-user { margin-left: auto; display: flex; gap: 0.5rem; align-items: center; }
+.nav-user span { font-size: 0.875rem; color: #4b5563; }
+.inline-form { display: inline; }
+
+/* --- Layout -------------------------------------------------------- */
+.container { max-width: 700px; margin: 1.5rem auto; padding: 0 1rem; }
+h1 { font-size: 1.75rem; margin: 0 0 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.75rem; }
+.muted { color: #6b7280; font-size: 0.875rem; }
+.timestamp { color: #6b7280; font-size: 0.8rem; }
+.empty-state { background: #fff; border: 1px dashed #d1d5db; border-radius: 8px; padding: 2rem; text-align: center; color: #6b7280; }
+
+/* --- Flash messages ------------------------------------------------- */
+.flash { margin: 0.75rem auto; max-width: 700px; padding: 0.75rem 1rem; border-radius: 6px; text-align: center; }
+.flash-notice { background: #d1fae5; color: #065f46; }
+.flash-alert  { background: #fee2e2; color: #991b1b; }
+
+/* --- Forms --------------------------------------------------------- */
+input[type="text"], input[type="email"], input[type="password"], textarea {
+  width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; background: #fff;
+}
+input:focus, textarea:focus { outline: 2px solid #2563eb; outline-offset: 0; border-color: transparent; }
+textarea { resize: vertical; }
+.field { margin-bottom: 0.75rem; }
+.actions { margin-top: 1rem; }
+.errors { background: #fee2e2; color: #991b1b; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.errors ul { margin: 0.25rem 0 0 1.25rem; }
+
+/* --- Buttons -------------------------------------------------------- */
+.btn { display: inline-block; padding: 0.45rem 0.9rem; border-radius: 6px; border: 1px solid transparent; cursor: pointer; font: inherit; }
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-secondary { background: #e5e7eb; color: #1f2937; }
+.btn-secondary:hover { background: #d1d5db; }
+.btn-link { background: transparent; color: #2563eb; padding: 0.25rem 0.5rem; }
+.btn-sm { padding: 0.2rem 0.5rem; font-size: 0.8rem; }
+
+/* --- Avatars -------------------------------------------------------- */
+.avatar { width: 40px; height: 40px; border-radius: 50%; vertical-align: middle; background: #e5e7eb; }
+.avatar-sm { width: 32px; height: 32px; }
+.avatar-lg { width: 96px; height: 96px; }
+
+/* --- Posts ---------------------------------------------------------- */
+.post-list { display: flex; flex-direction: column; gap: 1rem; }
+.post-card, .comment { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; }
+.post-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.post-header > div { flex: 1; }
+.post-header .btn { margin-left: auto; }
+.post-body { margin: 0.5rem 0; }
+.post-body p { margin: 0; white-space: pre-wrap; }
+.post-footer { display: flex; gap: 0.5rem; align-items: center; border-top: 1px solid #f3f4f6; padding-top: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+.post-form textarea { margin-bottom: 0.5rem; }
+
+/* --- Comments ------------------------------------------------------- */
+.comment-form textarea { margin-bottom: 0.5rem; }
+.comment-list { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.comment { display: flex; gap: 0.5rem; align-items: flex-start; }
+.comment-body { flex: 1; }
+.comment-body p { margin: 0.25rem 0 0; }
+
+/* --- Profile / user list -------------------------------------------- */
+.profile-header { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+.profile-info h1 { margin: 0; }
+.user-list { width: 100%; background: #fff; border-collapse: collapse; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px #e5e7eb; }
+.user-list th, .user-list td { padding: 0.75rem 1rem; text-align: left; }
+.user-list thead { background: #f9fafb; }
+.user-list tbody tr { border-top: 1px solid #e5e7eb; }

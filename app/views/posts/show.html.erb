@@ -1,0 +1,31 @@
+<%= link_to "← Back to feed", posts_path, class: "btn btn-link" %>
+
+<%= render partial: 'shared/post', locals: { post: @post } %>
+
+<section class="comments">
+  <h2>Comments (<%= @post.comments.count %>)</h2>
+
+  <% if user_signed_in? %>
+    <%= form_with(model: [@post, Comment.new], local: true, class: "comment-form") do |f| %>
+      <%= f.text_area :content, placeholder: "Add a comment…", rows: 2, required: true %>
+      <%= f.submit "Post comment", class: "btn btn-primary" %>
+    <% end %>
+  <% end %>
+
+  <ul class="comment-list">
+    <% @comments.each do |comment| %>
+      <li class="comment">
+        <%= image_tag(gravatar_for(comment.user, size: 32), alt: comment.user.name, class: "avatar avatar-sm") %>
+        <div class="comment-body">
+          <strong><%= link_to comment.user.name, user_path(comment.user) %></strong>
+          <span class="timestamp">· <%= time_ago_in_words(comment.created_at) %> ago</span>
+          <p><%= simple_format(comment.content) %></p>
+        </div>
+        <% if user_signed_in? && comment.user == current_user %>
+          <%= button_to "✕", post_comment_path(@post, comment), method: :delete,
+                        class: "btn btn-link btn-sm", form: { class: "inline-form" } %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</section>

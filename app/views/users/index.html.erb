@@ -1,0 +1,17 @@
+<h1>All users</h1>
+
+<table class="user-list">
+  <thead>
+    <tr><th></th><th>Name</th><th>Email</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= image_tag(gravatar_for(user, size: 32), alt: user.name, class: "avatar avatar-sm") %></td>
+        <td><%= link_to user.name, user_path(user) %></td>
+        <td class="muted"><%= user.email %></td>
+        <td><%= follow_button_for(user) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

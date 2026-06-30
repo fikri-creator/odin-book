@@ -1,0 +1,19 @@
+<h1>New post</h1>
+
+<%= form_with(model: @post, local: true, class: "post-form") do |f| %>
+  <% if @post.errors.any? %>
+    <div class="errors">
+      <strong><%= pluralize(@post.errors.count, "error") %> prevented this post from being saved:</strong>
+      <ul>
+        <% @post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= f.text_area :content, placeholder: "What's on your mind?", rows: 5, required: true %>
+  <%= f.submit "Post", class: "btn btn-primary" %>
+<% end %>
+
+<%= link_to "Cancel", posts_path, class: "btn btn-link" %>

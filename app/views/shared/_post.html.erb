@@ -1,0 +1,32 @@
+<%# locals: post (Post) %>
+<article class="post-card" id="post-<%= post.id %>">
+  <header class="post-header">
+    <%= image_tag(gravatar_for(post.user, size: 40), alt: post.user.name, class: "avatar") %>
+    <div>
+      <strong><%= link_to post.user.name, user_path(post.user) %></strong>
+      <span class="timestamp">· <%= time_ago_in_words(post.created_at) %> ago</span>
+    </div>
+    <% if user_signed_in? && post.user == current_user %>
+      <%= button_to "Delete", post_path(post), method: :delete, class: "btn btn-link btn-sm",
+                    data: { confirm: "Delete this post?" }, form: { class: "inline-form" } %>
+    <% end %>
+  </header>
+
+  <div class="post-body">
+    <p><%= simple_format(post.content) %></p>
+  </div>
+
+  <footer class="post-footer">
+    <% if user_signed_in? %>
+      <% if post.liked_by?(current_user) %>
+        <%= button_to "♥ Unlike (#{post.likes.count})", post_like_path(post), method: :delete, class: "btn btn-link" %>
+      <% else %>
+        <%= button_to "♡ Like (#{post.likes.count})", post_like_path(post), method: :post, class: "btn btn-link" %>
+      <% end %>
+    <% else %>
+      <span class="muted">♡ <%= post.likes.count %></span>
+    <% end %>
+    <span class="muted">· 💬 <%= post.comments.count %></span>
+    <%= link_to "View", post_path(post), class: "btn btn-link" %>
+  </footer>
+</article>

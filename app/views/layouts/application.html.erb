@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Odin Book</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag 'application', media: 'all' %>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="nav-inner">
+        <%= link_to "Odin Book", home_path, class: "brand" %>
+
+        <% if user_signed_in? %>
+          <div class="nav-links">
+            <%= link_to "Feed",  posts_path %>
+            <%= link_to "Users", users_path %>
+            <%= link_to "My Profile", user_path(current_user) %>
+            <%= link_to "New Post", new_post_path, class: "btn btn-primary" %>
+          </div>
+          <div class="nav-user">
+            <span>Signed in as <strong><%= current_user.name %></strong></span>
+            <%= image_tag(gravatar_image_url(current_user.email, size: 32), alt: current_user.name, class: "avatar") %>
+            <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "btn btn-link", form: { class: "inline-form" } %>
+          </div>
+        <% else %>
+          <div class="nav-links">
+            <%= link_to "Sign in",  new_user_session_path %>
+            <%= link_to "Sign up",  new_user_registration_path, class: "btn btn-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </nav>
+
+    <% if notice %>
+      <p class="flash flash-notice"><%= notice %></p>
+    <% end %>
+    <% if alert %>
+      <p class="flash flash-alert"><%= alert %></p>
+    <% end %>
+
+    <main class="container">
+      <%= yield %>
+    </main>
+  </body>
+</html>
